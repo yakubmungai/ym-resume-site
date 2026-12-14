@@ -1,20 +1,22 @@
 # JJM Portfolio
 
-A minimalist, industrial-themed personal portfolio featuring interactive, cursor-reactive particle backgrounds and fluid animations.
+A minimalist, industrial-themed personal portfolio featuring an animated 3D particle background and fluid animations.
 
 ## ✨ Features
 
-- **Interactive Background**: Life-like particle system that responds to cursor movement with smooth repulsion logic.
-- **Fluid Animations**: Smooth navigation and scrolling behavior powered by [Motion](https://motion.dev/).
+- **3D Particle Background**: A GPU-rendered particle sphere built with React Three Fiber and custom GLSL shaders, floating and rotating behind the hero.
+- **Fluid Animations**: Smooth navigation and scroll behavior powered by [Motion](https://motion.dev/).
+- **Bilingual (i18n)**: Full English and Swahili translations with a persisted language toggle.
 - **Modern UI**: Industrial minimalist aesthetic with a focus on typography and clean spacing.
-- **Fully Responsive**: Optimized experience across mobile, tablet, and desktop.
-- **Performance Optimized**: Frame-rate independent animations (using Delta Time) for a consistent feel on any display.
+- **Fully Responsive**: Optimized for mobile, tablet, and desktop — with reduced particle counts and lighter blur/animation on mobile for performance.
 
 ## 🛠️ Tech Stack
 
 - **Framework**: [React 19](https://react.dev/)
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
 - **Build Tool**: [Vite](https://vitejs.dev/)
 - **Styling**: [TailwindCSS 4](https://tailwindcss.com/)
+- **3D**: [Three.js](https://threejs.org/) via [React Three Fiber](https://r3f.docs.pmnd.rs/)
 - **Animations**: [Motion](https://motion.dev/)
 - **Icons**: [Lucide React](https://lucide.dev/)
 

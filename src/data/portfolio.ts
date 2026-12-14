@@ -1,11 +1,11 @@
-// Image Assets
-import pfpImage from '../assets/pfp_black_bg.png';
+/**
+ * Structured content: links, résumé paths, project metadata and images.
+ * Display copy (bio, taglines, localized project text) lives in translations.ts.
+ */
 
 export interface PersonalInfo {
   name: string;
   legalName: string;
-  role: string;
-  intro: string;
   aliases: string[];
   university: string;
   graduation: string;
@@ -15,9 +15,6 @@ export interface PersonalInfo {
     github: string;
     linkedin: string;
   };
-  bio: string;
-  sports: string;
-  food: string;
   resumes: {
     swe: string;
     ba: string;
@@ -33,8 +30,6 @@ import craftedByDnaPreviewImage from '../assets/craftedbydna_preview.png';
 export const PERSONAL_INFO: PersonalInfo = {
   name: "Jacob J. Mungai",
   legalName: "Yakub J. Mungai",
-  role: "Aspiring Software Engineer",
-  intro: "I'm a Recent Grad CS major (Fall 2025 @ UFlorida) seeking full-time SWE roles, while actively freelancing high-performance web solutions focused on modern architectural standards and rapid delivery.",
   aliases: ["Yakub Joseph Mungai", "Jacob Joseph Mungai", "Jacob JJ Mungai"],
   university: "University of Florida",
   graduation: "Fall 2025",
@@ -44,19 +39,44 @@ export const PERSONAL_INFO: PersonalInfo = {
     github: "https://github.com/yakubmungai",
     linkedin: "https://www.linkedin.com/in/yakubjmungai/",
   },
-  bio: `I'm originally from Tanzania and came to the U.S. as a UWC Davis Scholar at the University of Florida. Navigating that transition on my own solidified a core belief I bring to my career: "luck" is simply the result of showing up every day with curiosity and grit. I don't wait for the right moment to appear; I prefer to build it through consistency and a relentless work ethic.`,
-  sports: `Outside of the professional grind, I'm a big sports fan. Whether I'm analyzing the strategy of a UFC card, watching the NBA, or competing in NBA2K, I'm drawn to the discipline it takes to win.`,
-  food: `I'm also a self-proclaimed foodie with a very specific weakness—if there's a ribeye or lobster mac and cheese on the menu, I'm there. Ultimately, I carry that same appetite for excellence into every project I touch.`,
   resumes: {
     swe: "/resumes/Yakub_Mungai_2026_SWE_Resume.pdf",
     ba: "/resumes/Yakub_Mungai_2026_BA_Resume.pdf"
   }
 };
 
-export const PROJECTS = [
+/** Where a piece of work stands. Drives the status dot in jacob/os. */
+export type WorkStatus = 'live' | 'in-build' | 'research';
+
+export interface WorkItem {
+  id: number;
+  /** URL-safe id: deep links (`/?open=kosmos`), terminal `open <slug>`. */
+  slug: string;
+  title: string;
+  category: string;
+  /** One line for list rows. */
+  blurb: string;
+  description: string;
+  image: string;
+  href?: string;
+  status: WorkStatus;
+  /** Signature color: icon tile, focus glow, wallpaper tint. Keep in sync with --color-app-* in index.css. */
+  hue: string;
+  tags: string[];
+  isLive?: boolean;
+  size?: string;
+  hidden?: boolean;
+}
+
+export const PROJECTS: WorkItem[] = [
   {
     id: 1,
+    slug: "headshotai",
     title: "HeadshotAI",
+    blurb: "Discord bot that turns casual photos into studio headshots",
+    status: "research",
+    hue: "#A1A1A1",
+    tags: ["Python", "Gemini AI", "Discord"],
     category: "AI & Computer Vision",
     description: "An AI-powered Discord bot that transforms casual photos into polished professional headshots. Integrates Google Gemini AI to apply DSLR-quality lighting and enhance image clarity asynchronously.",
     image: headshotAIImage,
@@ -66,18 +86,28 @@ export const PROJECTS = [
   },
   {
     id: 2,
+    slug: "kosmos",
     title: "Project KOSMOS",
+    blurb: "Multi-agent AI that flies spacecraft from plain English",
+    status: "research",
+    hue: "#8B7CF6",
+    tags: ["Python", "Multi-agent AI", "kRPC"],
     category: "AI & Aerospace",
-    description: "A multi-agent AI system for autonomous spacecraft mission control. Converts natural language commands into formal mission plans using kRPC and MechJeb2.",
+    description: "Mission control run by AI agents. Give a command in plain English and the agents turn it into a formal mission plan, then fly it in Kerbal Space Program through kRPC and MechJeb2.",
     image: kosmosImage,
     href: "https://github.com/cjohnson74/KOSMOS",
     size: "small"
   },
   {
     id: 3,
+    slug: "macroiq",
     title: "Macro iQ",
+    blurb: "AI macro coach for iOS: log by photo, barcode or voice",
+    status: "in-build",
+    hue: "#F97362",
+    tags: ["Expo", "React Native", "Node", "MongoDB"],
     category: "HealthTech & Mobile AI",
-    description: "An AI macro coach for iOS. Log meals by photo, barcode, text or voice, with targets set by a deterministic engine rather than a guess. Expo/React Native app backed by a live Node, Express and MongoDB API.",
+    description: "Log a meal by photo, barcode, text or voice. Targets come from a deterministic engine, not a guess. An Expo / React Native app on a live Node, Express and MongoDB API.",
     image: macroIqImage,
     // Private repo: no public link until macroiq.app / the App Store listing is live.
     href: undefined,
@@ -85,10 +115,14 @@ export const PROJECTS = [
   },
 ];
 
-export const WEB_SHOWCASE = [
+export const WEB_SHOWCASE: WorkItem[] = [
   {
     id: 6,
+    slug: "dna",
     title: "Crafted by DNA",
+    blurb: "Portfolio for a creative director and filmmaker",
+    status: "live",
+    hue: "#F5A524",
     category: "Creative Director & Filmmaker Portfolio",
     description: "A premium bespoke portfolio design engineered for an experienced creative director and filmmaker. Features immersive animations, high-fidelity media presentation, and optimal performance.",
     tags: ["Next.js", "Tailwind", "Framer Motion"],
@@ -98,7 +132,11 @@ export const WEB_SHOWCASE = [
   },
   {
     id: 5,
+    slug: "tansha",
     title: "Tanzania Sharing Association",
+    blurb: "Online home for a Tanzanian diaspora mutual-aid society",
+    status: "live",
+    hue: "#2DD4BF",
     category: "Non-Profit Tech",
     description: "Official digital hub for a US-based mutual-aid society. Engineered with Next.js and Tailwind CSS to facilitate community support, membership management, and financial aid distribution for the Tanzanian diaspora.",
     tags: ["Next.js", "Tailwind", "TypeScript"],
@@ -108,10 +146,16 @@ export const WEB_SHOWCASE = [
   },
   {
     id: 4,
-    title: "Modern Portfolio Architecture",
-    category: "Web Engineering",
-    description: "This very site—engineered for maximum performance, 3D interactivity, and clean architectural design using React 19 and R3F.",
-    tags: ["React", "Three.js", "Tailwind"],
+    slug: "jacob-os",
+    title: "jacob/os",
+    blurb: "This site: a desktop in a browser tab",
+    status: "live",
+    hue: "#4285F4",
+    href: "https://github.com/yakubmungai/ym-resume-site",
+    category: "Web engineering",
+    description: "This site. A window manager, a working terminal and a WebGL globe, built with React 19, Motion and hand-written GLSL. The source is on GitHub.",
+    tags: ["React", "Three.js", "GLSL", "Motion"],
+    isLive: true,
     image: portfolioPreviewImage
   },
 ];
