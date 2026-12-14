@@ -1,14 +1,13 @@
 # JJM Portfolio
 
-A minimalist, industrial-themed personal portfolio featuring an animated 3D particle background and fluid animations.
+A personal portfolio with three routes.
 
 ## ✨ Features
 
-- **3D Particle Background**: A GPU-rendered particle sphere built with React Three Fiber and custom GLSL shaders, floating and rotating behind the hero.
-- **Fluid Animations**: Smooth navigation and scroll behavior powered by [Motion](https://motion.dev/).
-- **Bilingual (i18n)**: Full English and Swahili translations with a persisted language toggle.
-- **Modern UI**: Industrial minimalist aesthetic with a focus on typography and clean spacing.
-- **Fully Responsive**: Optimized for mobile, tablet, and desktop — with reduced particle counts and lighter blur/animation on mobile for performance.
+- **`/`**: a fast, plain home page: résumé, work, path, and a route map drawn from real map data. It also prints cleanly.
+- **`/studio`**: the jacs.ai web studio page for small-business clients.
+- **`/os`**: jacob/os, an optional desktop-style version with windows, a terminal and a WebGL globe.
+- **Bilingual**: English and Swahili, with the choice remembered.
 
 ## 🛠️ Tech Stack
 

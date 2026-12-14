@@ -44,10 +44,10 @@ const HASH_TO_APP: Record<string, AppId> = {
 interface DesktopProps {
   viewport: { width: number; height: number };
   showWelcome: boolean;
-  setSimpleView: (simple: boolean) => void;
+  goHome: () => void;
 }
 
-export function Desktop({ viewport, showWelcome, setSimpleView }: DesktopProps) {
+export function Desktop({ viewport, showWelcome, goHome }: DesktopProps) {
   const { t, language, setLanguage } = useLanguage();
   const reduce = useReducedMotion();
   const wm = useWindows();
@@ -65,7 +65,7 @@ export function Desktop({ viewport, showWelcome, setSimpleView }: DesktopProps) 
         toasts.showToast(input);
       },
       openPalette: () => setPaletteOpen(true),
-      setSimpleView,
+      goHome,
       resetLayout: () => {
         reset({ width: window.innerWidth, height: window.innerHeight });
         toasts.showToast({ title: t('os.toast.reset'), status: 'success', duration: 2200 });
@@ -73,7 +73,7 @@ export function Desktop({ viewport, showWelcome, setSimpleView }: DesktopProps) 
     }),
     // toasts.showToast is stable
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [setSimpleView, reset, t]
+    [goHome, reset, t]
   );
 
   // Windows that open after first paint send a ripple through the wallpaper.
@@ -259,7 +259,7 @@ export function Desktop({ viewport, showWelcome, setSimpleView }: DesktopProps) 
             items={[
               { label: t('os.menu.search'), hint: '⌘K', run: () => setPaletteOpen(true) },
               { label: t('os.menu.reset'), run: actions.resetLayout },
-              { label: t('os.menu.simple'), run: () => setSimpleView(true) },
+              { label: t('os.menu.home'), run: goHome },
               { label: t('os.palette.language'), run: () => setLanguage(language === 'en' ? 'sw' : 'en') },
             ]}
           />

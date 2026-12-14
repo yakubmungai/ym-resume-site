@@ -72,7 +72,7 @@ function Sheet({ open, onClose, label, children }: { open: boolean; onClose: () 
   );
 }
 
-export function MobileHome({ setSimpleView }: { setSimpleView: (s: boolean) => void }) {
+export function MobileHome({ goHome }: { goHome: () => void }) {
   const { t } = useLanguage();
   const reduce = useReducedMotion();
   const [project, setProject] = useState<string | null>(null);
@@ -98,8 +98,8 @@ export function MobileHome({ setSimpleView }: { setSimpleView: (s: boolean) => v
           <LanguageSwitch />
           <button
             type="button"
-            onClick={() => setSimpleView(true)}
-            aria-label={t('os.menu.simple')}
+            onClick={goHome}
+            aria-label={t('os.menu.home')}
             className="grid h-8 w-8 place-items-center rounded-md border border-white/10 text-os-muted"
           >
             <Rows3 size={15} aria-hidden="true" />
@@ -139,7 +139,7 @@ export function MobileHome({ setSimpleView }: { setSimpleView: (s: boolean) => v
         </Card>
 
         <Card id="m-origin" label={t('os.apps.origin')}>
-          <div className="relative h-64" role="img" aria-label={`${t('os.origin.from')} → ${t('os.origin.to')}`}>
+          <div className="relative h-64" role="img" aria-label={`${t('os.origin.from')} → ${t('os.origin.via')} → ${t('os.origin.to')}`}>
             <Suspense fallback={null}>
               <Globe variant="card" />
             </Suspense>

@@ -4,6 +4,7 @@ import { useLanguage } from '../../context/LanguageContext';
 const Globe = lazy(() => import('../globe/Globe'));
 
 export const FROM_HUE = '#F5A524';
+export const VIA_HUE = '#EDEDED';
 export const TO_HUE = '#4285F4';
 
 export function RouteLegend() {
@@ -13,6 +14,11 @@ export function RouteLegend() {
       <span className="inline-flex items-center gap-1.5">
         <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: FROM_HUE }} />
         {t('os.origin.from')}
+      </span>
+      <span aria-hidden="true" className="text-os-subtle">→</span>
+      <span className="inline-flex items-center gap-1.5">
+        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: VIA_HUE }} />
+        {t('os.origin.via')}
       </span>
       <span aria-hidden="true" className="text-os-subtle">→</span>
       <span className="inline-flex items-center gap-1.5">
@@ -27,7 +33,7 @@ export function OriginApp({ active }: { active: boolean }) {
   const { t } = useLanguage();
   return (
     <div className="relative h-full min-h-[180px]">
-      <div className="absolute inset-0" role="img" aria-label={`${t('os.origin.from')} → ${t('os.origin.to')}`}>
+      <div className="absolute inset-0" role="img" aria-label={`${t('os.origin.from')} → ${t('os.origin.via')} → ${t('os.origin.to')}`}>
         <Suspense fallback={null}>
           <Globe variant="window" active={active} />
         </Suspense>

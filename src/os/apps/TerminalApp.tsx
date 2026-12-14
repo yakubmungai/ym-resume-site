@@ -16,7 +16,7 @@ interface Line {
 function Prompt({ cmd }: { cmd?: string }) {
   return (
     <span>
-      <span style={{ color: PROMPT_HUE }}>jacob@gnv</span>
+      <span style={{ color: PROMPT_HUE }}>jacob@hou</span>
       <span className="text-os-subtle"> ~ % </span>
       {cmd ? <span className="text-os-ink">{cmd}</span> : null}
     </span>

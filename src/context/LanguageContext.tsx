@@ -15,6 +15,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     return (saved as Language) || 'en';
   });
 
+  // Screen readers pick their voice from this.
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
+
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
     localStorage.setItem('portfolio-language', lang);

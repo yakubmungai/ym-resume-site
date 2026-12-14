@@ -1,31 +1,22 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence } from 'motion/react';
+import { useNavigate } from 'react-router-dom';
 import { Boot, BOOT_MS } from './Boot';
 import { Desktop } from './Desktop';
 import { tierFor, useViewport } from './flags';
 import { MobileHome } from './MobileHome';
-import { SimpleView } from './SimpleView';
 import { WindowManagerProvider } from './WindowManager';
 
-const VIEW_KEY = 'jos-view';
 const BOOT_KEY = 'jos-booted';
-
-function readSimple() {
-  if (typeof window === 'undefined') return false;
-  const q = new URLSearchParams(window.location.search).get('view');
-  if (q === 'simple') return true;
-  if (q === 'desktop') return false;
-  return localStorage.getItem(VIEW_KEY) === 'simple';
-}
 
 /**
  * jacob/os: the portfolio as a dark, minimal desktop.
- * Desktop and tablet get the window manager; phones get stacked cards;
- * "Simple view" is a plain document for ATS tools, printing and quick reads.
+ * Desktop and tablet get the window manager; phones get stacked cards.
+ * It's the opt-in "desktop mode" at /os; the home page is src/site/HomePage.tsx.
  */
 export function OsDesktop() {
   const viewport = useViewport();
-  const [simple, setSimple] = useState(readSimple);
+  const navigate = useNavigate();
   const [booting, setBooting] = useState(
     () =>
       typeof window !== 'undefined' &&
@@ -42,21 +33,14 @@ export function OsDesktop() {
     return () => window.clearTimeout(id);
   }, [booting]);
 
-  const setSimpleView = useCallback((value: boolean) => {
-    setSimple(value);
-    localStorage.setItem(VIEW_KEY, value ? 'simple' : 'desktop');
-    const url = new URL(window.location.href);
-    url.searchParams.delete('view');
-    window.history.replaceState(null, '', url.toString());
-  }, []);
+  const goHome = useCallback(() => navigate('/'), [navigate]);
 
-  if (simple) return <SimpleView onExit={() => setSimpleView(false)} canExit />;
-  if (tier === 'mobile') return <MobileHome setSimpleView={setSimpleView} />;
+  if (tier === 'mobile') return <MobileHome goHome={goHome} />;
 
   return (
     <>
       <WindowManagerProvider viewport={viewport}>
-        <Desktop viewport={viewport} showWelcome={firstSession} setSimpleView={setSimpleView} />
+        <Desktop viewport={viewport} showWelcome={firstSession} goHome={goHome} />
       </WindowManagerProvider>
       <AnimatePresence>{booting ? <Boot key="boot" /> : null}</AnimatePresence>
     </>

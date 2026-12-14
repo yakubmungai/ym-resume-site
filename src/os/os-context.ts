@@ -5,7 +5,8 @@ import type { ToastInput } from '../components/motion/animated-toast-stack';
 export interface OsActions {
   notify: (toast: ToastInput) => void;
   openPalette: () => void;
-  setSimpleView: (simple: boolean) => void;
+  /** Leave the desktop for the plain home page. */
+  goHome: () => void;
   resetLayout: () => void;
 }
 
@@ -20,11 +21,11 @@ export function useOs() {
 const NOOP_ACTIONS: OsActions = {
   notify: () => {},
   openPalette: () => {},
-  setSimpleView: () => {},
+  goHome: () => {},
   resetLayout: () => {},
 };
 
-/** Like useOs, but safe outside the shell (mobile and simple views). */
+/** Like useOs, but safe outside the shell (the mobile view). */
 export function useOsOptional(): OsActions {
   return useContext(OsContext) ?? NOOP_ACTIONS;
 }

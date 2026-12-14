@@ -19,7 +19,7 @@ function Swatch({ hue }: { hue: string }) {
 export function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t, language, setLanguage } = useLanguage();
   const { open: openApp, openProject } = useWindows();
-  const { setSimpleView, resetLayout } = useOs();
+  const { goHome, resetLayout } = useOs();
   const navigate = useNavigate();
   const copyOf = useWorkCopy();
 
@@ -53,7 +53,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
     act('resume-ba', t('os.menu.resume_ba'), <FileText size={16} />, () => window.open(PERSONAL_INFO.resumes.ba, '_blank', 'noopener'), ['cv', 'resume', 'pdf']);
     act('email', t('os.menu.email'), <Mail size={16} />, () => (window.location.href = `mailto:${PERSONAL_INFO.email}`), ['contact', 'hire']);
     act('lang', t('os.palette.language'), <Languages size={16} />, () => setLanguage(language === 'en' ? 'sw' : 'en'), ['swahili', 'english', 'kiswahili']);
-    act('simple', t('os.menu.simple'), <Rows3 size={16} />, () => setSimpleView(true), ['plain', 'list', 'print']);
+    act('home', t('os.menu.home'), <Rows3 size={16} />, goHome, ['simple', 'plain', 'print']);
     act('reset', t('os.menu.reset'), <RotateCcw size={16} />, resetLayout, ['layout', 'windows']);
 
     const link = (id: string, label: string, run: () => void) => {
@@ -66,7 +66,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
     actions.set('studio', () => navigate('/studio'));
 
     return { items, actions };
-  }, [t, language, setLanguage, openApp, openProject, setSimpleView, resetLayout, navigate, copyOf]);
+  }, [t, language, setLanguage, openApp, openProject, goHome, resetLayout, navigate, copyOf]);
 
   return (
     <AnimatePresence>

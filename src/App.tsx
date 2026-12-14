@@ -6,10 +6,11 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { LanguageProvider } from './context/LanguageContext';
-import { OsDesktop } from './os/OsDesktop';
+import { HomePage } from './site/HomePage';
+import { StudioPage } from './site/StudioPage';
 
-// The studio carries its own WebGL fog and Lenis: keep it out of the portfolio's first load.
-const Studio = lazy(() => import('./pages/Studio').then((m) => ({ default: m.Studio })));
+// The desktop carries WebGL and a window manager: keep it out of the first load.
+const OsDesktop = lazy(() => import('./os/OsDesktop').then((m) => ({ default: m.OsDesktop })));
 
 /** Reset scroll when navigating between routes (the SPA keeps scroll position otherwise). */
 function ScrollToTop() {
@@ -25,12 +26,13 @@ function App() {
     <LanguageProvider>
       <ScrollToTop />
       <Routes>
-        <Route path="/" element={<OsDesktop />} />
+        <Route path="/" element={<HomePage />} />
+        <Route path="/studio" element={<StudioPage />} />
         <Route
-          path="/studio"
+          path="/os"
           element={
-            <Suspense fallback={<div className="min-h-screen bg-void" />}>
-              <Studio />
+            <Suspense fallback={<div className="min-h-screen bg-os-bg" />}>
+              <OsDesktop />
             </Suspense>
           }
         />

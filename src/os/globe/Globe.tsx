@@ -6,9 +6,13 @@ import { LAND_POINTS } from './land-points';
 
 const DAR = { lat: -6.79, lon: 39.21 };
 const GNV = { lat: 29.65, lon: -82.32 };
+const HOU = { lat: 29.76, lon: -95.37 };
+const VIA_COLOR = new THREE.Color('#EDEDED');
 const FROM_COLOR = new THREE.Color('#F5A524');
 const TO_COLOR = new THREE.Color('#4285F4');
 const ARC_SEGMENTS = 160;
+/** Share of the segments spent on the long first leg. */
+const FIRST_LEG = 130;
 
 function toVec(lat: number, lon: number, r = 1) {
   const la = THREE.MathUtils.degToRad(lat);
@@ -113,16 +117,19 @@ function Scene({ dots, reduced, drawTime, loop, sway }: SceneProps) {
   const arc = useMemo(() => {
     const a = toVec(DAR.lat, DAR.lon);
     const b = toVec(GNV.lat, GNV.lon);
+    const h = toVec(HOU.lat, HOU.lon);
     const pos: number[] = [];
     const col: number[] = [];
     const c = new THREE.Color();
     for (let i = 0; i <= ARC_SEGMENTS; i++) {
-      const tt = i / ARC_SEGMENTS;
-      const p = a.clone().lerp(b, tt).normalize();
+      const first = i <= FIRST_LEG;
+      const tt = first ? i / FIRST_LEG : (i - FIRST_LEG) / (ARC_SEGMENTS - FIRST_LEG);
+      const p = (first ? a.clone().lerp(b, tt) : b.clone().lerp(h, tt)).normalize();
       // slerp-equivalent for < 180°: normalize the lerp, then lift
-      p.multiplyScalar(1 + 0.2 * Math.sin(Math.PI * tt));
+      p.multiplyScalar(1 + (first ? 0.2 : 0.035) * Math.sin(Math.PI * tt));
       pos.push(p.x, p.y, p.z);
-      c.copy(FROM_COLOR).lerp(TO_COLOR, tt);
+      if (first) c.copy(FROM_COLOR).lerp(VIA_COLOR, tt);
+      else c.copy(VIA_COLOR).lerp(TO_COLOR, tt);
       col.push(c.r, c.g, c.b);
     }
     const g = new THREE.BufferGeometry();
@@ -136,9 +143,10 @@ function Scene({ dots, reduced, drawTime, loop, sway }: SceneProps) {
   const markers = useMemo(() => {
     const a = toVec(DAR.lat, DAR.lon, 1.005);
     const b = toVec(GNV.lat, GNV.lon, 1.005);
+    const h = toVec(HOU.lat, HOU.lon, 1.005);
     const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute([a.x, a.y, a.z, b.x, b.y, b.z], 3));
-    g.setAttribute('color', new THREE.Float32BufferAttribute([FROM_COLOR.r, FROM_COLOR.g, FROM_COLOR.b, TO_COLOR.r, TO_COLOR.g, TO_COLOR.b], 3));
+    g.setAttribute('position', new THREE.Float32BufferAttribute([a, b, h].flatMap((v) => [v.x, v.y, v.z]), 3));
+    g.setAttribute('color', new THREE.Float32BufferAttribute([FROM_COLOR, VIA_COLOR, TO_COLOR].flatMap((c) => [c.r, c.g, c.b]), 3));
     const m = new THREE.ShaderMaterial({
       uniforms: { uSize: { value: 30 * dpr }, uTime: { value: 0 } },
       vertexShader: MARKER_VERTEX,
@@ -162,7 +170,7 @@ function Scene({ dots, reduced, drawTime, loop, sway }: SceneProps) {
   );
 
   // Face the midpoint of the route (the Atlantic), tilted slightly north.
-  const baseRotY = THREE.MathUtils.degToRad(22);
+  const baseRotY = THREE.MathUtils.degToRad(30);
   const baseRotX = THREE.MathUtils.degToRad(12);
 
   useFrame((state) => {
@@ -195,7 +203,7 @@ interface GlobeProps {
   active?: boolean;
 }
 
-/** Dot-matrix globe with the Dar es Salaam → Gainesville arc. Lazy-loaded. */
+/** Dot-matrix globe with the Dar es Salaam → Gainesville → Houston arc. Lazy-loaded. */
 export default function Globe({ variant, active = true }: GlobeProps) {
   const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const small = typeof window !== 'undefined' && window.innerWidth < 768;

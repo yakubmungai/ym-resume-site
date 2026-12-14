@@ -240,7 +240,7 @@ export function LanguageSwitch({ className }: { className?: string }) {
 export function MenuBar() {
   const { t } = useLanguage();
   const { open, openProject } = useWindows();
-  const { openPalette, setSimpleView, resetLayout, notify } = useOs();
+  const { openPalette, goHome, resetLayout, notify } = useOs();
   const navigate = useNavigate();
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const barRef = useRef<HTMLElement>(null);
@@ -263,7 +263,7 @@ export function MenuBar() {
         { divider: true, label: '' },
         { label: t('os.menu.search'), hint: '⌘K', onSelect: openPalette },
         { label: t('os.menu.reset'), onSelect: resetLayout },
-        { label: t('os.menu.simple'), onSelect: () => setSimpleView(true) },
+        { label: t('os.menu.home'), onSelect: goHome },
       ],
     },
     {
