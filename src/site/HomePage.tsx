@@ -161,10 +161,10 @@ export function HomePage() {
 
         <figure className="bg-signal pb-6 pt-8 text-white sm:pt-10 print:hidden">
           <div className={cn(WRAP, 'grid items-end gap-4 md:grid-cols-[minmax(0,3fr)_minmax(0,9fr)] md:gap-10 max-sm:px-0')}>
-            <figcaption className="order-2 text-lg font-medium leading-[1.35] max-sm:px-5 md:order-1 md:pb-3 md:text-xl">
+            <figcaption className="order-2 text-xl font-semibold leading-[1.25] max-sm:px-5 md:order-1 md:pb-3 md:text-[28px] md:tracking-[-0.01em]">
               {t('home.route_caption')}
             </figcaption>
-            <img src={routeMap} alt={t('home.route_alt')} width="1800" height="1000" className="order-1 h-auto w-full md:order-2" />
+            <img src={routeMap} alt={t('home.route_alt')} width="1800" height="720" className="order-1 h-auto w-full md:order-2" />
           </div>
         </figure>
 

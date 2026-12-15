@@ -13,7 +13,7 @@ const vec = (la, lo) => [Math.cos(la * R) * Math.cos(lo * R), Math.cos(la * R) *
 const land = [];
 for (let i = 0; i < nums.length; i += 2) land.push(vec(nums[i] / 10, nums[i + 1] / 10));
 
-const [LON0, LON1, LAT0, LAT1, STEP] = [-118, 62, -42, 58, 2.2];
+const [LON0, LON1, LAT0, LAT1, STEP] = [-112, 58, -22, 46, 1.8];
 const W = 1800;
 const H = Math.round((W * (LAT1 - LAT0)) / (LON1 - LON0));
 const X = (lo) => ((lo - LON0) / (LON1 - LON0)) * W;
@@ -47,7 +47,7 @@ const [dx, dy] = xy(DAR);
 const [gx, gy] = xy(GNV);
 const [hx, hy] = xy(HOU);
 // The short hop west gets a small lift so it reads as its own leg.
-const route = `M${long.map((p) => p.join(' ')).join(' L')} Q${((gx + hx) / 2).toFixed(1)} ${(gy - 62).toFixed(1)} ${hx} ${hy}`;
+const route = `M${long.map((p) => p.join(' ')).join(' L')} Q${((gx + hx) / 2).toFixed(1)} ${(gy - 34).toFixed(1)} ${hx} ${hy}`;
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
 <style>
