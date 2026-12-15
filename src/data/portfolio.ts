@@ -20,7 +20,6 @@ export interface PersonalInfo {
   food: string;
   resumes: {
     swe: string;
-    ba: string;
   };
 }
 import headshotAIImage from '../assets/headshot_ai.png';
@@ -29,27 +28,27 @@ import macroIqImage from '../assets/macroiq_logo.png';
 import portfolioPreviewImage from '../assets/portfolio_preview.png';
 import tanshaPreviewImage from '../assets/tansha_preview.png';
 import craftedByDnaPreviewImage from '../assets/craftedbydna_preview.png';
+import pricebookPreviewImage from '../assets/pricebook_preview.png';
 
 export const PERSONAL_INFO: PersonalInfo = {
   name: "Jacob J. Mungai",
   legalName: "Yakub J. Mungai",
-  role: "Aspiring Software Engineer",
-  intro: "I'm a Recent Grad CS major (Fall 2025 @ UFlorida) seeking full-time SWE roles, while actively freelancing high-performance web solutions focused on modern architectural standards and rapid delivery.",
+  role: "Software Engineer (AI-native)",
+  intro: "UF Computer Science grad (Dec 2025) building AI-native apps for real clients. I write the spec, review and test the code, and ship it. Looking for new-grad software engineering, AI engineering and forward deployed roles.",
   aliases: ["Yakub Joseph Mungai", "Jacob Joseph Mungai", "Jacob JJ Mungai"],
   university: "University of Florida",
   graduation: "Fall 2025",
-  location: "Gainesville, FL / Tanzania",
+  location: "Houston, TX",
   email: "yakubmungai@gmail.com",
   links: {
     github: "https://github.com/yakubmungai",
     linkedin: "https://www.linkedin.com/in/yakubjmungai/",
   },
-  bio: `I'm originally from Tanzania and came to the U.S. as a UWC Davis Scholar at the University of Florida. Navigating that transition on my own solidified a core belief I bring to my career: "luck" is simply the result of showing up every day with curiosity and grit. I don't wait for the right moment to appear; I prefer to build it through consistency and a relentless work ethic.`,
+  bio: `I'm originally from Tanzania and came to the U.S. as a UWC Davis Scholar at the University of Florida. Making that move on my own taught me that "luck" mostly comes from showing up every day with curiosity and grit, so I'd rather build the moment than wait for it. Right now I'm also researching how fintechs in Tanzania verify customers and businesses.`,
   sports: `Outside of the professional grind, I'm a big sports fan. Whether I'm analyzing the strategy of a UFC card, watching the NBA, or competing in NBA2K, I'm drawn to the discipline it takes to win.`,
-  food: `I'm also a self-proclaimed foodie with a very specific weakness—if there's a ribeye or lobster mac and cheese on the menu, I'm there. Ultimately, I carry that same appetite for excellence into every project I touch.`,
+  food: `I'm also a self-proclaimed foodie with a very specific weakness: if there's a ribeye or lobster mac and cheese on the menu, I'm there.`,
   resumes: {
-    swe: "/resumes/Yakub_Mungai_2026_SWE_Resume.pdf",
-    ba: "/resumes/Yakub_Mungai_2026_BA_Resume.pdf"
+    swe: "/resumes/Yakub_Mungai_2026_SWE_Resume.pdf"
   }
 };
 
@@ -67,8 +66,8 @@ export const PROJECTS = [
   {
     id: 2,
     title: "Project KOSMOS",
-    category: "AI & Aerospace",
-    description: "A multi-agent AI system for autonomous spacecraft mission control. Converts natural language commands into formal mission plans using kRPC and MechJeb2.",
+    category: "Multi-Agent AI · Capstone",
+    description: "UF senior capstone. I owned the audit agent in a four-agent LLM system that flew a simulated launch, Mun transfer and Mun landing, judging each attempt and deciding whether to retry or save the skill.",
     image: kosmosImage,
     href: "https://github.com/cjohnson74/KOSMOS",
     size: "small"
@@ -76,10 +75,20 @@ export const PROJECTS = [
   {
     id: 3,
     title: "Macro iQ",
-    category: "HealthTech & Mobile AI",
-    description: "An AI macro coach for iOS. Log meals by photo, barcode, text or voice, with targets set by a deterministic engine rather than a guess. Expo/React Native app backed by a live Node, Express and MongoDB API.",
+    category: "Mobile AI · Founding Engineer",
+    description: "Founding product engineer on a pre-launch AI nutrition app for iOS. Rebuilt the React Native app and Express API with AI coding agents, and replaced LLM-guessed targets with a deterministic Mifflin–St Jeor engine.",
     image: macroIqImage,
     // Private repo: no public link until macroiq.app / the App Store listing is live.
+    href: undefined,
+    size: "small"
+  },
+  {
+    id: 7,
+    title: "Price-book automation",
+    category: "Python · Paid Client Work",
+    description: "Python tool for a closet-design franchise that turns a 99-page price-book PDF into an editable Excel workbook, then writes new prices back into the PDF for 50 salespeople.",
+    image: pricebookPreviewImage,
+    // Private client repo.
     href: undefined,
     size: "small"
   },
@@ -89,8 +98,8 @@ export const WEB_SHOWCASE = [
   {
     id: 6,
     title: "Crafted by DNA",
-    category: "Creative Director & Filmmaker Portfolio",
-    description: "A premium bespoke portfolio design engineered for an experienced creative director and filmmaker. Features immersive animations, high-fidelity media presentation, and optimal performance.",
+    category: "Client Portfolio",
+    description: "Portfolio site for a creative director and filmmaker, built around full-screen video and smooth page animations. Paid client work.",
     tags: ["Next.js", "Tailwind", "Framer Motion"],
     href: "https://craftedbydna.com",
     isLive: true,
@@ -99,8 +108,8 @@ export const WEB_SHOWCASE = [
   {
     id: 5,
     title: "Tanzania Sharing Association",
-    category: "Non-Profit Tech",
-    description: "Official digital hub for a US-based mutual-aid society. Engineered with Next.js and Tailwind CSS to facilitate community support, membership management, and financial aid distribution for the Tanzanian diaspora.",
+    category: "Nonprofit · Paid Client Work",
+    description: "Bilingual (English/Swahili) site for a 136-member Houston nonprofit. Online forms go straight to admins, cutting turnaround from weeks to instant across 50+ submissions. Member portal built and awaiting board launch.",
     tags: ["Next.js", "Tailwind", "TypeScript"],
     href: "https://tansha.org",
     isLive: true,
@@ -108,17 +117,17 @@ export const WEB_SHOWCASE = [
   },
   {
     id: 4,
-    title: "Modern Portfolio Architecture",
+    title: "This portfolio",
     category: "Web Engineering",
-    description: "This very site—engineered for maximum performance, 3D interactivity, and clean architectural design using React 19 and R3F.",
+    description: "The site you're on: React 19, Three.js and Tailwind, with an interactive 3D background and an English/Swahili toggle.",
     tags: ["React", "Three.js", "Tailwind"],
     image: portfolioPreviewImage
   },
 ];
 
 export const SKILLS = [
-  "Python", "Java", "C++", "SQL",
-  "React", "Next.js", "Three.js", "Tailwind",
-  "Gemini AI", "OpenCV", "Async.py", "MATLAB",
-  "Figma", "SFML", "Pygame", "Node.js"
+  "Python", "TypeScript", "JavaScript", "SQL",
+  "C++", "React Native", "Next.js", "Node.js",
+  "PostgreSQL", "MongoDB", "LangChain", "LLM APIs",
+  "Tailwind", "Git", "pytest", "Vercel"
 ];

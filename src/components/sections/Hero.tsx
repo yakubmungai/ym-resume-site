@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Github, Linkedin, Mail, GraduationCap, Laptop, Award, FileText, BarChart3, ChevronDown } from 'lucide-react';
+import { Github, Linkedin, Mail, GraduationCap, Laptop, Award, FileText, ChevronDown } from 'lucide-react';
 import { BentoCard } from '../ui/BentoCard';
 import NeuralLattice from '../ui/NeuralLattice';
 import { PERSONAL_INFO } from '../../data/portfolio';
@@ -132,20 +132,6 @@ export function Hero() {
                           <span className="text-[9px] text-white/40 uppercase tracking-widest">{t('nav.eng_focus')}</span>
                         </div>
                       </a>
-                      <a
-                        href={PERSONAL_INFO.resumes.ba}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors group/resume"
-                      >
-                        <div className="p-2 rounded-lg bg-blue-500/10 text-blue-400 group-hover/resume:bg-blue-500 group-hover/resume:text-black transition-colors">
-                          <BarChart3 size={18} />
-                        </div>
-                        <div className="flex flex-col">
-                          <span className="text-[11px] font-bold text-white uppercase tracking-wider">{t('nav.ba')}</span>
-                          <span className="text-[9px] text-white/40 uppercase tracking-widest">{t('nav.strat_focus')}</span>
-                        </div>
-                      </a>
                     </div>
                   </motion.div>
                 )}
@@ -192,7 +178,7 @@ export function Hero() {
           </div>
           <div className="flex items-center gap-2 text-white/40 select-none">
             <Laptop size={14} />
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em]">C++ · Python · SQL</span>
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em]">Python · TypeScript · LLMs</span>
           </div>
           <div className="flex items-center gap-2 text-white/40 select-none">
             <Award size={14} />

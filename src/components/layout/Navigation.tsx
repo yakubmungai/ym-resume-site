@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Download, ChevronDown, FileText, BarChart3, Menu, X } from 'lucide-react';
+import { Download, ChevronDown, FileText, Menu, X } from 'lucide-react';
 import { PERSONAL_INFO } from '../../data/portfolio';
 import { useLanguage } from '../../context/LanguageContext';
 import { LanguageToggle } from '../ui/LanguageToggle';
@@ -74,20 +74,6 @@ export function Navigation() {
                         <span className="text-[9px] text-white/40 uppercase tracking-widest">{t('nav.eng_focus')}</span>
                       </div>
                     </a>
-                    <a
-                      href={PERSONAL_INFO.resumes.ba}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors group/resume"
-                    >
-                      <div className="p-2 rounded-lg bg-blue-500/10 text-blue-400 group-hover/resume:bg-blue-500 group-hover/resume:text-black transition-colors">
-                        <BarChart3 size={16} />
-                      </div>
-                      <div className="flex flex-col">
-                        <span className="text-[11px] font-bold text-white uppercase tracking-wider">{t('nav.ba')}</span>
-                        <span className="text-[9px] text-white/40 uppercase tracking-widest">{t('nav.strat_focus')}</span>
-                      </div>
-                    </a>
                   </div>
                 </motion.div>
               )}
@@ -158,15 +144,6 @@ export function Navigation() {
                   >
                     <FileText size={16} className="text-accent" />
                     <span className="text-xs font-bold uppercase tracking-wider">{t('nav.swe')}</span>
-                  </a>
-                  <a
-                    href={PERSONAL_INFO.resumes.ba}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors"
-                  >
-                    <BarChart3 size={16} className="text-blue-400" />
-                    <span className="text-xs font-bold uppercase tracking-wider">{t('nav.ba')}</span>
                   </a>
                 </div>
               </div>
