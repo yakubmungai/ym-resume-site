@@ -1,20 +1,21 @@
 # JJM Portfolio
 
-A minimalist, industrial-themed personal portfolio featuring interactive, cursor-reactive particle backgrounds and fluid animations.
+A personal portfolio with three routes.
 
 ## ✨ Features
 
-- **Interactive Background**: Life-like particle system that responds to cursor movement with smooth repulsion logic.
-- **Fluid Animations**: Smooth navigation and scrolling behavior powered by [Motion](https://motion.dev/).
-- **Modern UI**: Industrial minimalist aesthetic with a focus on typography and clean spacing.
-- **Fully Responsive**: Optimized experience across mobile, tablet, and desktop.
-- **Performance Optimized**: Frame-rate independent animations (using Delta Time) for a consistent feel on any display.
+- **`/`**: a fast, plain home page: résumé, work, path, and a route map drawn from real map data. It also prints cleanly.
+- **`/studio`**: the jacs.ai web studio page for small-business clients.
+- **`/os`**: jacob/os, an optional desktop-style version with windows, a terminal and a WebGL globe.
+- **Bilingual**: English and Swahili, with the choice remembered.
 
 ## 🛠️ Tech Stack
 
 - **Framework**: [React 19](https://react.dev/)
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
 - **Build Tool**: [Vite](https://vitejs.dev/)
 - **Styling**: [TailwindCSS 4](https://tailwindcss.com/)
+- **3D**: [Three.js](https://threejs.org/) via [React Three Fiber](https://r3f.docs.pmnd.rs/)
 - **Animations**: [Motion](https://motion.dev/)
 - **Icons**: [Lucide React](https://lucide.dev/)
 
