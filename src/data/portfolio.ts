@@ -17,7 +17,6 @@ export interface PersonalInfo {
   };
   resumes: {
     swe: string;
-    ba: string;
   };
 }
 import headshotAIImage from '../assets/headshot_ai.png';
@@ -26,6 +25,7 @@ import macroIqImage from '../assets/macroiq.webp';
 import portfolioPreviewImage from '../assets/jacobos.webp';
 import tanshaPreviewImage from '../assets/tansha.webp';
 import craftedByDnaPreviewImage from '../assets/dna.webp';
+import pricebookImage from '../assets/pricebook.webp';
 
 export const PERSONAL_INFO: PersonalInfo = {
   name: "Jacob J. Mungai",
@@ -33,15 +33,14 @@ export const PERSONAL_INFO: PersonalInfo = {
   aliases: ["Yakub Joseph Mungai", "Jacob Joseph Mungai", "Jacob JJ Mungai"],
   university: "University of Florida",
   graduation: "Fall 2025",
-  location: "Houston, TX / Tanzania",
+  location: "Houston, TX",
   email: "yakubmungai@gmail.com",
   links: {
     github: "https://github.com/yakubmungai",
     linkedin: "https://www.linkedin.com/in/yakubjmungai/",
   },
   resumes: {
-    swe: "/resumes/Yakub_Mungai_2026_SWE_Resume.pdf",
-    ba: "/resumes/Yakub_Mungai_2026_BA_Resume.pdf"
+    swe: "/resumes/Yakub_Mungai_Resume.pdf"
   }
 };
 
@@ -91,9 +90,9 @@ export const PROJECTS: WorkItem[] = [
     blurb: "AI agents that fly spacecraft from plain English",
     status: "research",
     hue: "#8B7CF6",
-    tags: ["Python", "Multi-agent AI", "kRPC"],
+    tags: ["Python", "LangChain", "Multi-agent AI", "kRPC"],
     category: "AI & Aerospace",
-    description: "A team senior capstone. You give a command in plain English, and agents turn it into a mission plan and fly it in Kerbal Space Program. I built the critic agent, which reads flight data as the mission runs, writes an assessment and issues corrections.",
+    description: "UF senior capstone, built by a team of three. A planner, a code generator, an auditor and a skill library work together to fly a launch, a Mun transfer and a Mun landing in Kerbal Space Program. I built the audit agent: it critiques each attempt for the code generator's next try and gives a pass/fail verdict that decides whether to retry or save the skill.",
     image: kosmosImage,
     href: "https://github.com/cjohnson74/KOSMOS",
     size: "small"
@@ -107,9 +106,24 @@ export const PROJECTS: WorkItem[] = [
     hue: "#F97362",
     tags: ["Expo", "React Native", "Node", "MongoDB"],
     category: "HealthTech & Mobile AI",
-    description: "I'm co-founder and lead developer. You log a meal by photo, barcode, text or voice. Daily targets are calculated with fixed rules, not guessed by an AI model. Built with Expo and React Native on a Node, Express and MongoDB API.",
+    description: "I'm the founding product engineer on a three-person team. You log a meal by photo, barcode, text or voice. Daily targets come from a fixed clinical formula (Mifflin–St Jeor), not a guess from an AI model. I build it with AI coding agents: I write the specs, review and test every change, and ship builds to testers. Expo and React Native on a Node, Express and MongoDB API.",
     image: macroIqImage,
     // Private repo: no public link until macroiq.app / the App Store listing is live.
+    href: undefined,
+    size: "small"
+  },
+  {
+    id: 7,
+    slug: "pricebook",
+    title: "Price-book automation",
+    blurb: "Turns a 99-page price-book PDF into Excel and back",
+    status: "live",
+    hue: "#3DD68C",
+    tags: ["Python", "PDF", "Excel"],
+    category: "Python · Paid client work",
+    description: "Python tool for a closet-design franchise. It turns a 99-page corporate price-book PDF into an editable Excel workbook with bulk repricing, then writes the new prices back into the original PDF for the owner's 50 salespeople. Paid client work, delivered October 2026.",
+    image: pricebookImage,
+    // Private client repo.
     href: undefined,
     size: "small"
   },
@@ -124,8 +138,8 @@ export const WEB_SHOWCASE: WorkItem[] = [
     status: "live",
     hue: "#F5A524",
     category: "Creative Director & Filmmaker Portfolio",
-    description: "Large video and image layouts, with a contact form that sends inquiries by email. Built with SvelteKit and Tailwind.",
-    tags: ["SvelteKit", "Tailwind", "Resend"],
+    description: "Large video and image layouts, and a contact form that sends inquiries by email. Paid client work.",
+    tags: ["Tailwind", "Resend"],
     href: "https://craftedbydna.com",
     isLive: true,
     image: craftedByDnaPreviewImage
@@ -138,8 +152,8 @@ export const WEB_SHOWCASE: WorkItem[] = [
     status: "live",
     hue: "#2DD4BF",
     category: "Non-Profit Tech",
-    description: "Registration, membership renewals and benefit claims moved from manual work to online forms. Built with SvelteKit, Tailwind and Node.js.",
-    tags: ["SvelteKit", "Tailwind", "Node.js"],
+    description: "Bilingual (English/Swahili) site for a 136-member Houston nonprofit. Membership, renewal and benefit-claim forms go straight to the admins' inbox, so turnaround went from days or weeks to instant across 50+ submissions. A member portal is built and waiting on board approval. Next.js, Tailwind and Resend.",
+    tags: ["Next.js", "Tailwind", "Resend"],
     href: "https://tansha.org",
     isLive: true,
     image: tanshaPreviewImage
@@ -153,7 +167,7 @@ export const WEB_SHOWCASE: WorkItem[] = [
     hue: "#4285F4",
     href: "https://github.com/yakubmungai/ym-resume-site",
     category: "Web engineering",
-    description: "A window manager, a terminal and a 3D globe, built with React 19, Motion and hand-written GLSL. The source is on GitHub.",
+    description: "A window manager, a terminal and a 3D globe, built with React 19, Motion and custom GLSL shaders. The source is on GitHub.",
     tags: ["React", "Three.js", "GLSL", "Motion"],
     isLive: true,
     image: portfolioPreviewImage
@@ -161,8 +175,8 @@ export const WEB_SHOWCASE: WorkItem[] = [
 ];
 
 export const SKILLS = [
-  "Python", "Java", "C++", "SQL",
-  "React", "SvelteKit", "Three.js", "Tailwind",
-  "Gemini AI", "OpenCV", "Async.py", "MATLAB",
-  "Figma", "SFML", "Pygame", "Node.js"
+  "Python", "TypeScript", "JavaScript", "SQL",
+  "C++", "React Native", "Next.js", "Node.js",
+  "PostgreSQL", "MongoDB", "LangChain", "LLM APIs",
+  "Tailwind", "Git", "pytest", "Vercel"
 ];

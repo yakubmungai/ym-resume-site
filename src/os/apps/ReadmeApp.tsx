@@ -48,14 +48,6 @@ export function ReadmeApp() {
           {t('os.readme.resume_swe')}
         </a>
         <a
-          href={PERSONAL_INFO.resumes.ba}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex h-10 items-center rounded-lg border border-white/[0.14] px-4 text-[13px] text-os-ink transition-colors hover:border-white/30 hover:bg-white/[0.04]"
-        >
-          {t('os.readme.resume_ba')}
-        </a>
-        <a
           href={`mailto:${PERSONAL_INFO.email}`}
           className="inline-flex h-10 items-center gap-2 rounded-lg border border-white/[0.14] px-4 text-[13px] text-os-ink transition-colors hover:border-white/30 hover:bg-white/[0.04]"
         >

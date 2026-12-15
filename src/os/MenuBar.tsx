@@ -270,7 +270,6 @@ export function MenuBar() {
       label: t('os.menu.file'),
       items: [
         { label: t('os.menu.resume_swe'), onSelect: () => open('resume') },
-        { label: t('os.menu.resume_ba'), href: PERSONAL_INFO.resumes.ba },
         { divider: true, label: '' },
         { label: t('os.apps.readme'), onSelect: () => open('readme') },
         { label: t('os.apps.terminal'), onSelect: () => open('terminal') },

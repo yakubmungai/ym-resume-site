@@ -7,9 +7,8 @@ export const translations = {
       nav_label: "Main",
       other_lang: "Kiswahili",
       tagline: "I build AI agents, mobile apps and websites.",
-      now: "Now: co-founder and lead developer of Macro iQ, an AI macro coach for iOS. Open to full-time software engineering or analyst roles.",
-      resume: "Software résumé",
-      resume_ba: "Analyst résumé",
+      now: "Now: founding product engineer at Macro iQ, an AI macro coach for iOS. Open to full-time software engineering, AI engineering and forward deployed roles.",
+      resume: "Download résumé",
       copy: "Copy email",
       copied: "Email copied",
       route_caption: "From Dar es Salaam to Gainesville to Houston.",
@@ -29,9 +28,9 @@ export const translations = {
       path_3_k: "The switch",
       path_3_v: "I started in mechanical engineering and lost interest in the classes. Then I took a programming class, picked it up fast and found my path in tech.",
       path_4_k: "At UF",
-      path_4_v: "Honors Program, Vice President of ColorStack UF, a PwC consulting externship in 2023, and Project KOSMOS as my senior capstone. Computer science degree, 2025.",
+      path_4_v: "Honors Program, Vice President of ColorStack UF, a PwC consulting externship in 2023, and Project KOSMOS as my senior capstone. Computer science degree, December 2025.",
       path_5_k: "Houston",
-      path_5_v: "Now co-founder of Macro iQ, and building websites for small businesses as jacs.ai.",
+      path_5_v: "Now founding product engineer at Macro iQ, building websites for small businesses as jacs.ai, and researching how fintechs in Tanzania verify customers and businesses.",
       footer_studio: "I also build websites for small businesses.",
       footer_studio_link: "See jacs.ai",
       desktop: "Desktop mode"
@@ -44,7 +43,7 @@ export const translations = {
       nav_faq: "Questions",
       start: "Start a project",
       other_lang: "Kiswahili",
-      hero: "Websites for small businesses, built by hand.",
+      hero: "Websites your small business owns.",
       intro: "I'm Jacob, a software engineer in Houston. I design and build fast websites that you own, and you work with me from the first call to launch.",
       see_work: "See sites I've built",
       photo_alt: "Jacob Mungai",
@@ -59,14 +58,14 @@ export const translations = {
       built: "I built",
       result: "Result",
       dna_needed: "A portfolio that shows a filmmaker's work at full quality.",
-      dna_built: "A SvelteKit site with large video and image layouts, and a contact form that sends inquiries by email.",
+      dna_built: "A site with large video and image layouts, and a contact form that sends inquiries by email.",
       dna_result: "Live at craftedbydna.com.",
-      tansha_text: "The Tanzania Sharing Association handled registration, renewals and benefit claims by hand. I built their site in SvelteKit so members can do all three online.",
+      tansha_text: "The Tanzania Sharing Association handled registration, renewals and benefit claims on paper. I built them a bilingual Next.js site, and those forms now reach the admins instantly: 50+ so far.",
       os_text: "My own portfolio as a desktop in the browser, with windows, a terminal and a 3D globe.",
       live_site: "Live site",
       open_it: "Open it",
-      who_h: "You talk to the person writing the code.",
-      who_p: "I'm Jacob Mungai, a University of Florida computer science graduate, and jacs.ai is the name I build under. The person on your first call writes your code and launches your site.",
+      who_h: "You talk to the person building your site.",
+      who_p: "I'm Jacob Mungai, a University of Florida computer science graduate, and jacs.ai is the name I build under. The person on your first call builds your site and launches it.",
       get_h: "What you get",
       get_1: "You own the code, the domain and the hosting account.",
       get_2: "Built for phones first, and speed-checked before launch.",
@@ -98,7 +97,7 @@ export const translations = {
       portfolio: "My portfolio"
     },
     os: {
-      status: "Open to software and analyst roles",
+      status: "Open to software and AI engineering roles",
       location: "Houston, TX",
       boot: "Starting jacob/os",
       menu: {
@@ -111,8 +110,7 @@ export const translations = {
         about_site: "About jacob/os",
         reset: "Reset layout",
         home: "Back to the simple site",
-        resume_swe: "Résumé: Software Engineering",
-        resume_ba: "Résumé: Business Analysis",
+        resume_swe: "Résumé",
         studio: "jacs.ai studio",
         shortcuts: "Keyboard shortcuts",
         search: "Search",
@@ -143,10 +141,9 @@ export const translations = {
         chip_school: "UF · CS '25",
         chip_scholar: "UWC Davis Scholar",
         chip_route: "Dar es Salaam → Gainesville → Houston",
-        chip_stack: "Python · C++ · TypeScript · SQL",
-        bio: "I grew up in Tanzania and came to the U.S. on my own as a UWC Davis Scholar. I started in mechanical engineering, switched to computer science at the University of Florida and graduated in 2025. Now I'm co-founder of Macro iQ.",
-        resume_swe: "Résumé (SWE)",
-        resume_ba: "Résumé (BA)",
+        chip_stack: "Python · TypeScript · SQL · LLMs",
+        bio: "I grew up in Tanzania and came to the U.S. on my own as a UWC Davis Scholar. I started in mechanical engineering, switched to computer science at the University of Florida and graduated in December 2025. Now I'm the founding product engineer at Macro iQ.",
+        resume_swe: "Résumé",
         email: "Email me"
       },
       work: {
@@ -184,7 +181,7 @@ export const translations = {
         help_studio: "visit my web studio",
         help_lang: "switch language",
         help_clear: "clear the screen",
-        whoami: "Jacob J. Mungai. Software engineer, UF CS '25, co-founder of Macro iQ. I build AI agents, mobile apps and websites.",
+        whoami: "Jacob J. Mungai. Software engineer, UF CS '25, founding product engineer at Macro iQ. I build AI agents, mobile apps and websites.",
         not_found: "command not found:",
         no_project: "no project named",
         opening: "opening",
@@ -197,8 +194,7 @@ export const translations = {
         copied: "Email copied to clipboard"
       },
       resume: {
-        swe: "Software Engineering",
-        ba: "Business Analysis",
+        swe: "Résumé",
         download: "Download PDF",
         open_tab: "Open in new tab",
         frame_title: "Résumé preview"
@@ -230,29 +226,34 @@ export const translations = {
       },
       projects: {
         kosmos: {
-          category: "AI & Aerospace",
-          blurb: "AI agents that fly spacecraft from plain English",
-          description: "A team senior capstone. You give a command in plain English, and agents turn it into a mission plan and fly it in Kerbal Space Program. I built the critic agent, which reads flight data as the mission runs, writes an assessment and issues corrections."
+          category: "Multi-agent AI · Capstone",
+          blurb: "Four-agent LLM system that flew a simulated Mun landing; I built the auditor",
+          description: "UF senior capstone, built by a team of three. A planner, a code generator, an auditor and a skill library work together to fly a launch, a Mun transfer and a Mun landing in Kerbal Space Program. I built the audit agent: it critiques each attempt for the code generator's next try and gives a pass/fail verdict that decides whether to retry or save the skill."
         },
         macroiq: {
-          category: "HealthTech & Mobile AI",
+          category: "Mobile AI · Founding engineer",
           blurb: "AI macro coach for iOS: log meals by photo, barcode or voice",
-          description: "I'm co-founder and lead developer. You log a meal by photo, barcode, text or voice. Daily targets are calculated with fixed rules, not guessed by an AI model. Built with Expo and React Native on a Node, Express and MongoDB API."
+          description: "I'm the founding product engineer on a three-person team. You log a meal by photo, barcode, text or voice. Daily targets come from a fixed clinical formula (Mifflin–St Jeor), not a guess from an AI model. I build it with AI coding agents: I write the specs, review and test every change, and ship builds to testers. Expo and React Native on a Node, Express and MongoDB API."
         },
         dna: {
           category: "Client site · Film & creative",
           blurb: "Portfolio for a creative director and filmmaker",
-          description: "Large video and image layouts, with a contact form that sends inquiries by email. Built with SvelteKit and Tailwind."
+          description: "Large video and image layouts, and a contact form that sends inquiries by email. Paid client work."
         },
         tansha: {
           category: "Non-profit",
-          blurb: "Member site for a Tanzanian diaspora mutual-aid society",
-          description: "Registration, membership renewals and benefit claims moved from manual work to online forms. Built with SvelteKit, Tailwind and Node.js."
+          blurb: "Bilingual site and forms for a 136-member Houston nonprofit",
+          description: "Bilingual (English/Swahili) site for a 136-member Houston nonprofit. Membership, renewal and benefit-claim forms go straight to the admins' inbox, so turnaround went from days or weeks to instant across 50+ submissions. A member portal is built and waiting on board approval. Next.js, Tailwind and Resend."
+        },
+        pricebook: {
+          category: "Python · Paid client work",
+          blurb: "Turns a 99-page price-book PDF into Excel and back",
+          description: "Python tool for a closet-design franchise. It turns a 99-page corporate price-book PDF into an editable Excel workbook with bulk repricing, then writes the new prices back into the original PDF for the owner's 50 salespeople. Paid client work, delivered October 2026."
         },
         "jacob-os": {
           category: "Web engineering",
           blurb: "The desktop version of this site",
-          description: "A window manager, a terminal and a 3D globe, built with React 19, Motion and hand-written GLSL. The source is on GitHub."
+          description: "A window manager, a terminal and a 3D globe, built with React 19, Motion and custom GLSL shaders. The source is on GitHub."
         }
       },
       simple: {
@@ -273,9 +274,8 @@ export const translations = {
       nav_label: "Kuu",
       other_lang: "English",
       tagline: "Najenga mawakala wa AI, programu za simu na tovuti.",
-      now: "Sasa: mwanzilishi mwenza na msanidi kiongozi wa Macro iQ, kocha wa lishe wa AI kwa iOS. Natafuta kazi ya kudumu ya uhandisi wa programu au uchambuzi.",
+      now: "Sasa: mhandisi mwanzilishi wa bidhaa katika Macro iQ, kocha wa lishe wa AI kwa iOS. Natafuta kazi ya kudumu ya uhandisi wa programu na AI.",
       resume: "Wasifu wa programu",
-      resume_ba: "Wasifu wa uchambuzi",
       copy: "Nakili barua pepe",
       copied: "Barua pepe imenakiliwa",
       route_caption: "Kutoka Dar es Salaam hadi Gainesville hadi Houston.",
@@ -297,7 +297,7 @@ export const translations = {
       path_4_k: "Chuoni UF",
       path_4_v: "Honors Program, Makamu wa Rais wa ColorStack UF, mafunzo ya ushauri katika PwC mwaka 2023, na Project KOSMOS kama mradi wangu wa mwisho. Shahada ya Sayansi ya Kompyuta, 2025.",
       path_5_k: "Houston",
-      path_5_v: "Sasa mimi ni mwanzilishi mwenza wa Macro iQ, na najenga tovuti za biashara ndogo kupitia jacs.ai.",
+      path_5_v: "Sasa mimi ni mhandisi mwanzilishi wa bidhaa katika Macro iQ, najenga tovuti za biashara ndogo kupitia jacs.ai, na natafiti jinsi kampuni za fintech Tanzania zinavyothibitisha utambulisho wa wateja na biashara.",
       footer_studio: "Pia najenga tovuti za biashara ndogo.",
       footer_studio_link: "Tazama jacs.ai",
       desktop: "Hali ya desktop"
@@ -310,7 +310,7 @@ export const translations = {
       nav_faq: "Maswali",
       start: "Anza mradi",
       other_lang: "English",
-      hero: "Tovuti za biashara ndogo, zilizojengwa kwa mkono.",
+      hero: "Tovuti ambayo biashara yako inaimiliki.",
       intro: "Mimi ni Jacob, mhandisi wa programu niliyeko Houston. Nabuni na kujenga tovuti zenye kasi ambazo ni mali yako, na unafanya kazi nami tangu simu ya kwanza hadi uzinduzi.",
       see_work: "Tazama tovuti nilizojenga",
       photo_alt: "Jacob Mungai",
@@ -325,14 +325,14 @@ export const translations = {
       built: "Nilijenga",
       result: "Matokeo",
       dna_needed: "Portfolio inayoonyesha kazi za mtengenezaji filamu kwa ubora kamili.",
-      dna_built: "Tovuti ya SvelteKit yenye mpangilio mkubwa wa video na picha, na fomu ya mawasiliano inayotuma maulizo kwa barua pepe.",
+      dna_built: "Tovuti yenye mpangilio mkubwa wa video na picha, na fomu ya mawasiliano inayotuma maulizo kwa barua pepe.",
       dna_result: "Iko hewani: craftedbydna.com.",
-      tansha_text: "Tanzania Sharing Association ilishughulikia usajili, kuhuisha uanachama na madai ya mafao kwa mikono. Niliwajengea tovuti kwa SvelteKit ili wanachama wafanye yote matatu mtandaoni.",
+      tansha_text: "Tanzania Sharing Association ilishughulikia usajili, kuhuisha uanachama na madai ya mafao kwa karatasi. Niliwajengea tovuti ya lugha mbili kwa Next.js, na sasa fomu hizo zinawafikia wasimamizi papo hapo: zaidi ya 50 hadi sasa.",
       os_text: "Portfolio yangu kama desktop ndani ya kivinjari, yenye madirisha, terminal na globu ya 3D.",
       live_site: "Tovuti hewani",
       open_it: "Ifungue",
-      who_h: "Unazungumza na mtu anayeandika msimbo.",
-      who_p: "Mimi ni Jacob Mungai, mhitimu wa Sayansi ya Kompyuta wa Chuo Kikuu cha Florida, na jacs.ai ni jina ninalotumia kujenga. Mtu wa simu yako ya kwanza ndiye anayeandika msimbo na kuzindua tovuti yako.",
+      who_h: "Unazungumza na mtu anayejenga tovuti yako.",
+      who_p: "Mimi ni Jacob Mungai, mhitimu wa Sayansi ya Kompyuta wa Chuo Kikuu cha Florida, na jacs.ai ni jina ninalotumia kujenga. Mtu wa simu yako ya kwanza ndiye anayejenga na kuzindua tovuti yako.",
       get_h: "Unachopata",
       get_1: "Msimbo, jina la tovuti na akaunti ya upangishaji ni mali yako.",
       get_2: "Imejengwa kwa ajili ya simu kwanza, na kasi yake inakaguliwa kabla ya uzinduzi.",
@@ -364,7 +364,7 @@ export const translations = {
       portfolio: "Portfolio yangu"
     },
     os: {
-      status: "Natafuta kazi za programu na uchambuzi",
+      status: "Natafuta kazi za uhandisi wa programu na AI",
       location: "Houston, TX",
       boot: "Inawasha jacob/os",
       menu: {
@@ -377,8 +377,7 @@ export const translations = {
         about_site: "Kuhusu jacob/os",
         reset: "Panga upya madirisha",
         home: "Rudi kwenye tovuti rahisi",
-        resume_swe: "Wasifu: Uhandisi wa Programu",
-        resume_ba: "Wasifu: Uchambuzi wa Biashara",
+        resume_swe: "Wasifu",
         studio: "Studio ya jacs.ai",
         shortcuts: "Njia za mkato za kibodi",
         search: "Tafuta",
@@ -409,10 +408,9 @@ export const translations = {
         chip_school: "UF · CS '25",
         chip_scholar: "Mwanafunzi wa UWC Davis",
         chip_route: "Dar es Salaam → Gainesville → Houston",
-        chip_stack: "Python · C++ · TypeScript · SQL",
-        bio: "Nilikulia Tanzania na nikaja Marekani peke yangu kama mwanafunzi wa ufadhili wa UWC Davis. Nilianza na uhandisi wa mitambo, nikahamia Sayansi ya Kompyuta Chuo Kikuu cha Florida na kuhitimu mwaka 2025. Sasa mimi ni mwanzilishi mwenza wa Macro iQ.",
-        resume_swe: "Wasifu (SWE)",
-        resume_ba: "Wasifu (BA)",
+        chip_stack: "Python · TypeScript · SQL · LLMs",
+        bio: "Nilikulia Tanzania na nikaja Marekani peke yangu kama mwanafunzi wa ufadhili wa UWC Davis. Nilianza na uhandisi wa mitambo, nikahamia Sayansi ya Kompyuta Chuo Kikuu cha Florida na kuhitimu Desemba 2025. Sasa mimi ni mhandisi mwanzilishi wa bidhaa katika Macro iQ.",
+        resume_swe: "Wasifu",
         email: "Nitumie barua pepe"
       },
       work: {
@@ -450,7 +448,7 @@ export const translations = {
         help_studio: "tembelea studio yangu ya tovuti",
         help_lang: "badilisha lugha",
         help_clear: "safisha skrini",
-        whoami: "Jacob J. Mungai. Mhandisi wa programu, UF CS '25, mwanzilishi mwenza wa Macro iQ. Najenga mawakala wa AI, programu za simu na tovuti.",
+        whoami: "Jacob J. Mungai. Mhandisi wa programu, UF CS '25, mhandisi mwanzilishi wa bidhaa katika Macro iQ. Najenga mawakala wa AI, programu za simu na tovuti.",
         not_found: "amri haipo:",
         no_project: "hakuna mradi unaoitwa",
         opening: "inafungua",
@@ -463,8 +461,7 @@ export const translations = {
         copied: "Barua pepe imenakiliwa"
       },
       resume: {
-        swe: "Uhandisi wa Programu",
-        ba: "Uchambuzi wa Biashara",
+        swe: "Wasifu",
         download: "Pakua PDF",
         open_tab: "Fungua kwenye kichupo kipya",
         frame_title: "Hakikisho la wasifu"
@@ -497,28 +494,33 @@ export const translations = {
       projects: {
         kosmos: {
           category: "AI na Anga",
-          blurb: "Mawakala wa AI wanaoendesha chombo cha anga kwa lugha ya kawaida",
-          description: "Mradi wa mwisho wa chuo uliofanywa kwa timu. Unatoa amri kwa lugha ya kawaida, na mawakala wanaigeuza kuwa mpango wa safari na kuurusha ndani ya Kerbal Space Program. Mimi nilijenga wakala mkosoaji, anayesoma data ya safari inapoendelea, kuandika tathmini na kutoa marekebisho."
+          blurb: "Mfumo wa mawakala wanne wa LLM uliotua Mun kwa uigaji; mimi nilijenga mkaguzi",
+          description: "Mradi wa mwisho wa chuo (UF) uliofanywa na timu ya watu watatu. Mpangaji, mwandishi wa msimbo, mkaguzi na maktaba ya ujuzi hushirikiana kurusha chombo, kukipeleka Mun na kutua Mun ndani ya Kerbal Space Program. Mimi nilijenga wakala mkaguzi: hukosoa kila jaribio ili mwandishi wa msimbo aboreshe jaribio linalofuata, na hutoa uamuzi wa kufaulu au kushindwa unaoamua kujaribu tena au kuhifadhi ujuzi."
         },
         macroiq: {
           category: "Teknolojia ya Afya na AI ya Simu",
           blurb: "Kocha wa lishe wa AI kwa iOS: rekodi milo kwa picha, msimbopau au sauti",
-          description: "Mimi ni mwanzilishi mwenza na msanidi kiongozi. Unarekodi mlo kwa picha, msimbopau, maandishi au sauti. Malengo ya kila siku yanakokotolewa kwa kanuni maalum, hayabahatishwi na modeli ya AI. Imejengwa kwa Expo na React Native juu ya API ya Node, Express na MongoDB."
+          description: "Mimi ni mhandisi mwanzilishi wa bidhaa katika timu ya watu watatu. Unarekodi mlo kwa picha, msimbopau, maandishi au sauti. Malengo ya kila siku yanatokana na fomula maalum ya kitabibu (Mifflin–St Jeor), si makisio ya modeli ya AI. Ninaijenga kwa kutumia mawakala wa AI wa kuandika msimbo: naandika mahitaji, nakagua na kupima kila badiliko, na kuwapelekea wajaribu matoleo mapya. Expo na React Native juu ya API ya Node, Express na MongoDB."
         },
         dna: {
           category: "Tovuti ya mteja · Filamu na ubunifu",
           blurb: "Portfolio ya mkurugenzi wa ubunifu na mtengenezaji filamu",
-          description: "Mpangilio mkubwa wa video na picha, na fomu ya mawasiliano inayotuma maulizo kwa barua pepe. Imejengwa kwa SvelteKit na Tailwind."
+          description: "Mpangilio mkubwa wa video na picha, na fomu ya mawasiliano inayotuma maulizo kwa barua pepe. Kazi ya mteja iliyolipwa."
         },
         tansha: {
           category: "Shirika lisilo la faida",
-          blurb: "Tovuti ya wanachama wa jumuiya ya kusaidiana ya Watanzania waishio nje",
-          description: "Usajili, kuhuisha uanachama na madai ya mafao vilihama kutoka kazi ya mikono hadi fomu za mtandaoni. Imejengwa kwa SvelteKit, Tailwind na Node.js."
+          blurb: "Tovuti ya lugha mbili na fomu kwa shirika la wanachama 136 Houston",
+          description: "Tovuti ya lugha mbili (Kiingereza/Kiswahili) kwa shirika la wanachama 136 jijini Houston. Fomu za uanachama, kuhuisha uanachama na madai ya mafao huenda moja kwa moja kwa wasimamizi, hivyo muda wa kushughulikia umeshuka kutoka siku au wiki hadi papo hapo kwa maombi zaidi ya 50. Tovuti ya wanachama imekamilika na inasubiri idhini ya bodi. Next.js, Tailwind na Resend."
+        },
+        pricebook: {
+          category: "Python · Kazi ya mteja",
+          blurb: "Hugeuza kitabu cha bei cha PDF kuwa Excel na kurudisha bei",
+          description: "Zana ya Python kwa kampuni ya kubuni makabati. Inageuza kitabu cha bei cha kurasa 99 (PDF) kuwa faili la Excel linaloweza kuhaririwa, kisha inaandika bei mpya ndani ya PDF ya asili kwa ajili ya wauzaji 50. Kazi ya mteja iliyolipwa, iliyokabidhiwa Oktoba 2026."
         },
         "jacob-os": {
           category: "Uhandisi wa tovuti",
           blurb: "Toleo la desktop la tovuti hii",
-          description: "Kidhibiti cha madirisha, terminal na globu ya 3D, vimejengwa kwa React 19, Motion na GLSL iliyoandikwa kwa mkono. Msimbo wake uko GitHub."
+          description: "Kidhibiti cha madirisha, terminal na globu ya 3D, vimejengwa kwa React 19, Motion na shader za GLSL. Msimbo wake uko GitHub."
         }
       },
       simple: {

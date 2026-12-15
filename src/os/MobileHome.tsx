@@ -201,9 +201,6 @@ export function MobileHome({ goHome }: { goHome: () => void }) {
           <a href={PERSONAL_INFO.resumes.swe} target="_blank" rel="noopener noreferrer" className="flex h-12 items-center rounded-xl bg-os-ink px-4 text-[14px] font-medium text-black">
             {t('os.menu.resume_swe')}
           </a>
-          <a href={PERSONAL_INFO.resumes.ba} target="_blank" rel="noopener noreferrer" className="flex h-12 items-center rounded-xl border border-white/[0.14] px-4 text-[14px] text-os-ink">
-            {t('os.menu.resume_ba')}
-          </a>
         </div>
       </Sheet>
     </div>

@@ -4,7 +4,7 @@ import { PERSONAL_INFO } from '../../data/portfolio';
 import { useLanguage } from '../../context/LanguageContext';
 import { cn } from '../../lib/utils';
 
-type Which = 'swe' | 'ba';
+type Which = 'swe';
 
 export function ResumeApp() {
   const { t } = useLanguage();
@@ -15,7 +15,7 @@ export function ResumeApp() {
     <div className="flex h-full flex-col">
       <div className="flex flex-wrap items-center gap-2 border-b border-white/[0.06] px-3 py-2">
         <div role="tablist" aria-label={t('os.apps.resume')} className="flex rounded-lg border border-white/10 p-0.5">
-          {(['swe', 'ba'] as Which[]).map((w) => (
+          {(['swe'] as Which[]).map((w) => (
             <button
               key={w}
               type="button"

@@ -50,7 +50,6 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
       actions.set(id, run);
     };
     act('resume-swe', t('os.menu.resume_swe'), <FileText size={16} />, () => window.open(PERSONAL_INFO.resumes.swe, '_blank', 'noopener'), ['cv', 'resume', 'pdf']);
-    act('resume-ba', t('os.menu.resume_ba'), <FileText size={16} />, () => window.open(PERSONAL_INFO.resumes.ba, '_blank', 'noopener'), ['cv', 'resume', 'pdf']);
     act('email', t('os.menu.email'), <Mail size={16} />, () => (window.location.href = `mailto:${PERSONAL_INFO.email}`), ['contact', 'hire']);
     act('lang', t('os.palette.language'), <Languages size={16} />, () => setLanguage(language === 'en' ? 'sw' : 'en'), ['swahili', 'english', 'kiswahili']);
     act('home', t('os.menu.home'), <Rows3 size={16} />, goHome, ['simple', 'plain', 'print']);

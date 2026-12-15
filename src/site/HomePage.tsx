@@ -7,7 +7,7 @@ import { cn } from '../lib/utils';
 import routeMap from '../assets/route_map.svg';
 import { LanguageButton, useDocumentTitle, WRAP } from './shared';
 
-const ORDER = ['macroiq', 'kosmos', 'dna', 'tansha', 'jacob-os'];
+const ORDER = ['macroiq', 'kosmos', 'pricebook', 'tansha', 'dna', 'jacob-os'];
 const WORK = [...PROJECTS, ...WEB_SHOWCASE]
   .filter((item) => !item.hidden && ORDER.includes(item.slug))
   .sort((a, b) => ORDER.indexOf(a.slug) - ORDER.indexOf(b.slug));
@@ -147,9 +147,6 @@ export function HomePage() {
               <div className="flex flex-wrap gap-2">
                 <a href={PERSONAL_INFO.resumes.swe} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center rounded-md bg-paper-ink px-4 font-medium text-white hover:bg-signal">
                   {t('home.resume')}
-                </a>
-                <a href={PERSONAL_INFO.resumes.ba} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center rounded-md border border-paper-ink px-4 font-medium hover:bg-paper-ink hover:text-white">
-                  {t('home.resume_ba')}
                 </a>
                 <CopyEmailButton />
               </div>
