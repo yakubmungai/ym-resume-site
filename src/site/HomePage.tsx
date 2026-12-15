@@ -12,7 +12,7 @@ const WORK = [...PROJECTS, ...WEB_SHOWCASE]
   .filter((item) => !item.hidden && ORDER.includes(item.slug))
   .sort((a, b) => ORDER.indexOf(a.slug) - ORDER.indexOf(b.slug));
 
-const COLUMNS = 'grid gap-x-6 gap-y-1 md:grid-cols-[minmax(0,240px)_minmax(0,1fr)_minmax(0,220px)_minmax(0,170px)]';
+const COLUMNS = 'grid gap-x-6 gap-y-1 lg:grid-cols-[minmax(0,240px)_minmax(0,1fr)_minmax(0,220px)_minmax(0,170px)]';
 const LINK = 'text-paper-ink underline decoration-signal underline-offset-4 hover:text-signal';
 
 function WorkLink({ item }: { item: WorkItem }) {
@@ -63,12 +63,12 @@ function WorkRow({ item }: { item: WorkItem }) {
           </button>
         </h3>
         <p>{copy.blurb}</p>
-        <p className="text-paper-muted max-md:text-sm">{item.tags.slice(0, 3).join(', ')}</p>
-        <p className="max-md:text-sm">
+        <p className="text-paper-muted max-lg:text-sm">{item.tags.slice(0, 3).join(', ')}</p>
+        <p className="max-lg:text-sm">
           <WorkLink item={item} />
         </p>
       </div>
-      <div id={panel} hidden={!open} className="grid gap-6 pb-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:pl-[264px]">
+      <div id={panel} hidden={!open} className="grid gap-6 pb-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:pl-[264px]">
         {open ? (
           <img src={item.image} alt="" loading="lazy" className={cn('aspect-[16/10] w-full rounded-md border border-paper-line object-cover', item.slug !== 'macroiq' && item.slug !== 'kosmos' && 'object-top')} />
         ) : null}
@@ -170,7 +170,7 @@ export function HomePage() {
 
         <section id="work" aria-labelledby="work-h" className={cn(WRAP, 'pt-16 sm:pt-22')}>
           <h2 id="work-h" className="mb-4 text-[40px] font-extrabold tracking-[-0.03em]">{t('home.work')}</h2>
-          <div aria-hidden="true" className={cn(COLUMNS, 'py-3 text-sm text-paper-muted max-md:hidden')}>
+          <div aria-hidden="true" className={cn(COLUMNS, 'py-3 text-sm text-paper-muted max-lg:hidden')}>
             <span>{t('home.col_project')}</span>
             <span>{t('home.col_does')}</span>
             <span>{t('home.col_stack')}</span>
