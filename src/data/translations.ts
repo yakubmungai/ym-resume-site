@@ -58,7 +58,7 @@ export const translations = {
       built: "I built",
       result: "Result",
       dna_needed: "A portfolio that shows a filmmaker's work at full quality.",
-      dna_built: "A site with large video and image layouts, and a contact form that sends inquiries by email.",
+      dna_built: "A React and Vite site with large video and image layouts, and a contact form that sends inquiries by email.",
       dna_result: "Live at craftedbydna.com.",
       tansha_text: "The Tanzania Sharing Association handled registration, renewals and benefit claims on paper. I built them a bilingual Next.js site, and those forms now reach the admins instantly: 50+ so far.",
       os_text: "My own portfolio as a desktop in the browser, with windows, a terminal and a 3D globe.",
@@ -238,7 +238,7 @@ export const translations = {
         dna: {
           category: "Client site · Film & creative",
           blurb: "Portfolio for a creative director and filmmaker",
-          description: "Large video and image layouts, and a contact form that sends inquiries by email. Paid client work."
+          description: "Large video and image layouts, and a contact form that sends inquiries by email through a serverless function. React, Vite, Tailwind and Motion. Paid client work."
         },
         tansha: {
           category: "Non-profit",
@@ -325,7 +325,7 @@ export const translations = {
       built: "Nilijenga",
       result: "Matokeo",
       dna_needed: "Portfolio inayoonyesha kazi za mtengenezaji filamu kwa ubora kamili.",
-      dna_built: "Tovuti yenye mpangilio mkubwa wa video na picha, na fomu ya mawasiliano inayotuma maulizo kwa barua pepe.",
+      dna_built: "Tovuti ya React na Vite yenye mpangilio mkubwa wa video na picha, na fomu ya mawasiliano inayotuma maulizo kwa barua pepe.",
       dna_result: "Iko hewani: craftedbydna.com.",
       tansha_text: "Tanzania Sharing Association ilishughulikia usajili, kuhuisha uanachama na madai ya mafao kwa karatasi. Niliwajengea tovuti ya lugha mbili kwa Next.js, na sasa fomu hizo zinawafikia wasimamizi papo hapo: zaidi ya 50 hadi sasa.",
       os_text: "Portfolio yangu kama desktop ndani ya kivinjari, yenye madirisha, terminal na globu ya 3D.",
@@ -505,7 +505,7 @@ export const translations = {
         dna: {
           category: "Tovuti ya mteja · Filamu na ubunifu",
           blurb: "Portfolio ya mkurugenzi wa ubunifu na mtengenezaji filamu",
-          description: "Mpangilio mkubwa wa video na picha, na fomu ya mawasiliano inayotuma maulizo kwa barua pepe. Kazi ya mteja iliyolipwa."
+          description: "Mpangilio mkubwa wa video na picha, na fomu ya mawasiliano inayotuma maulizo kwa barua pepe kupitia serverless function. React, Vite, Tailwind na Motion. Kazi ya mteja iliyolipwa."
         },
         tansha: {
           category: "Shirika lisilo la faida",

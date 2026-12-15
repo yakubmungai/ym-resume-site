@@ -138,8 +138,8 @@ export const WEB_SHOWCASE: WorkItem[] = [
     status: "live",
     hue: "#F5A524",
     category: "Creative Director & Filmmaker Portfolio",
-    description: "Large video and image layouts, and a contact form that sends inquiries by email. Paid client work.",
-    tags: ["Tailwind", "Resend"],
+    description: "Large video and image layouts, and a contact form that sends inquiries by email through a serverless function. React, Vite, Tailwind and Motion. Paid client work.",
+    tags: ["React", "Vite", "Tailwind", "Resend"],
     href: "https://craftedbydna.com",
     isLive: true,
     image: craftedByDnaPreviewImage
